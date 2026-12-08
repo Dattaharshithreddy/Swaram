@@ -2,11 +2,11 @@
  "reel": "vemana",
  "dest": "hf://buckets/HarshithReddy05/tirumala-reel/vemana/audio",
  "env": {
-  "SPEED_MOOD": "1.06",
-  "MAX_PAUSE": "0.4",
-  "GAP": "0.28",
+  "SPEED_MOOD": "1.03",
+  "MAX_PAUSE": "0.5",
+  "GAP": "0.32",
   "GPU": "0",
   "STEPS": "32"
  },
- "v": 34
+ "v": 36
 }
