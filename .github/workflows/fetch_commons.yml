@@ -1,0 +1,44 @@
+name: Fetch Wikimedia Commons images
+on:
+  push:
+    paths: [render/fetch_commons.json]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p out && cd out
+          python3 - <<'P'
+          import json, urllib.request, urllib.parse, re, os
+          cfg = json.load(open('../render/fetch_commons.json'))
+          UA = {'User-Agent': 'CharithraReelBot/1.0 (educational video; github Dattaharshithreddy)'}
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+          meta = []
+          for q in cfg['queries']:
+              api = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': cfg['per'], 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1600})
+              try: pages = json.loads(get(api)).get('query', {}).get('pages', {})
+              except Exception as e: print('ERR', q, e); continue
+              for p in pages.values():
+                  ii = p['imageinfo'][0]; em = ii.get('extmetadata', {})
+                  lic = em.get('LicenseShortName', {}).get('value', '')
+                  if not re.search(r'CC|Public domain|PD', lic, re.I): continue
+                  slug = re.sub(r'[^A-Za-z0-9]+', '_', p['title'][5:])[:80]
+                  fn = slug + '.jpg'
+                  try: open(fn, 'wb').write(get(ii.get('thumburl') or ii['url']))
+                  except Exception as e: print('ERR dl', fn, e); continue
+                  art = re.sub('<[^>]+>', '', em.get('Artist', {}).get('value', ''))[:120]
+                  meta.append({'q': q, 'file': fn, 'title': p['title'], 'license': lic, 'artist': art, 'page': ii.get('descriptionurl'), 'w': ii.get('width'), 'h': ii.get('height')})
+          json.dump(meta, open('meta.json', 'w'), indent=1, ensure_ascii=False)
+          print(len(meta), 'images')
+          P
+      - name: Push to assets branch
+        run: |
+          cd out
+          git init -q && git checkout -q -b makara-assets
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "commons images"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" makara-assets
