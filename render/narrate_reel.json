@@ -2,11 +2,11 @@
  "reel": "makara",
  "dest": "hf://buckets/HarshithReddy05/tirumala-reel/makara/audio",
  "env": {
-  "SPEED_MOOD": "1.03",
-  "MAX_PAUSE": "0.5",
-  "GAP": "0.32",
+  "SPEED_MOOD": "1.08",
+  "MAX_PAUSE": "0.4",
+  "GAP": "0.26",
   "GPU": "0",
   "STEPS": "32"
  },
- "v": 39
+ "v": 40
 }
