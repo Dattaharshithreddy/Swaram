@@ -1,0 +1,21 @@
+{
+ "bbox": [
+  9.385,
+  77.05,
+  9.445,
+  77.095
+ ],
+ "attribution": "Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data) CC BY 4.0;\nterrain: Mapzen/AWS Terrain Tiles (SRTM, NASA); map data (c) OpenStreetMap contributors (ODbL).",
+ "height_z14": {
+  "min_m": 157.74609375,
+  "max_m": 814.16015625,
+  "size": [
+   524,
+   709
+  ]
+ },
+ "sat_z15": [
+  1048,
+  1418
+ ]
+}
