@@ -38,7 +38,7 @@ jobs:
       - name: Push to assets branch
         run: |
           cd out
-          git init -q && git checkout -q -b makara-assets
+          git init -q && git checkout -q -b saranam-assets
           git config user.name bot && git config user.email bot@users.noreply.github.com
           git add -A && git commit -qm "commons images"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" makara-assets
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saranam-assets

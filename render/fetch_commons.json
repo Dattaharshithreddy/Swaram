@@ -1,1 +1,22 @@
-{"queries": ["Makaravilakku", "Makarajyothi", "Ponnambalamedu", "Sabarimala", "Sabarimala pilgrims", "Sabarimala Sannidhanam", "Thiruvabharanam", "Pandalam palace", "High Court of Kerala", "Sirius star", "Western Ghats Periyar forest", "Pamba river Sabarimala", "Erumeli", "Camphor aarti", "Mala Arayan"], "per": 6, "v": 1}
+{
+ "queries": [
+  "Sabarimala temple",
+  "Sabarimala Pathinettampadi",
+  "Sabarimala flagstaff",
+  "Sabarimala golden roof",
+  "Malikappuram temple",
+  "Erumeli Vavar mosque",
+  "Erumeli Sastha temple",
+  "Erumeli Petta Thullal",
+  "Pamba Ganapathi temple",
+  "Pamba river Sabarimala",
+  "Sabarimala trekking path",
+  "Sabarimala Aazhi",
+  "Neelimala",
+  "Saramkuthi",
+  "Ayyappa pilgrims irumudi"
+ ],
+ "per": 6,
+ "v": 2,
+ "branch": "saranam-assets"
+}
