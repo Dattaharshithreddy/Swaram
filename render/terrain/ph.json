@@ -1,0 +1,5 @@
+{"v": 1, "per": 3, "tex_res": "2k",
+ "textures": ["laterite", "red soil", "forest floor", "leaves", "concrete", "paving", "granite", "roof tiles", "corrugated", "bark", "moss", "river", "gravel", "asphalt", "metal plate", "plaster"],
+ "hdris_ids": ["kloofendal_48d_partly_cloudy_puresky", "qwantani_noon_puresky", "kloofendal_43d_clear_puresky", "rustig_koppie_puresky", "venice_sunset"],
+ "hdris": ["overcast", "forest"],
+ "models": ["tree", "fern", "shrub", "boulder", "rock", "plant", "grass"]}

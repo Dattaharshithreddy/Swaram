@@ -1,0 +1,22 @@
+name: Fetch Poly Haven assets for Sabarimala
+on:
+  push:
+    paths: [render/terrain/ph.json]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p out && python3 render/terrain/ph_fetch.py out render/terrain/ph.json
+          du -sh out out/*
+      - name: Push to branch
+        run: |
+          cd out
+          git init -q && git checkout -q -b saranam-ph
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "poly haven"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saranam-ph
