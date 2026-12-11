@@ -1,0 +1,27 @@
+name: Fetch Sabarimala terrain
+on:
+  push:
+    paths: [render/terrain/run.json]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          pip install -q numpy pillow
+          mkdir -p out
+          for n in $(python3 -c "import json;print(' '.join(json.load(open('render/terrain/run.json'))['configs']))"); do
+            python3 -c "import json;json.dump(json.load(open('render/terrain/run.json'))['configs']['$n'],open('/tmp/$n.json','w'))"
+            python3 render/terrain/fetch_terrain.py /tmp/$n.json out/$n 2>&1 | tail -8
+          done
+          du -sh out/*
+      - name: Push to branch
+        run: |
+          cd out
+          git init -q && git checkout -q -b saranam-terrain
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "terrain"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saranam-terrain
