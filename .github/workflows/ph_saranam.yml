@@ -12,7 +12,7 @@ jobs:
       - name: Download
         run: |
           mkdir -p out && python3 render/terrain/ph_fetch.py out render/terrain/ph.json
-          du -sh out out/*
+          find out -size +90M -print -delete; du -sh out out/*
       - name: Push to branch
         run: |
           cd out

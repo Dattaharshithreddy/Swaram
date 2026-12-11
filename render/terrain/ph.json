@@ -1,5 +1,4 @@
-{"v": 1, "per": 3, "tex_res": "2k",
- "textures": ["laterite", "red soil", "forest floor", "leaves", "concrete", "paving", "granite", "roof tiles", "corrugated", "bark", "moss", "river", "gravel", "asphalt", "metal plate", "plaster"],
- "hdris_ids": ["kloofendal_48d_partly_cloudy_puresky", "qwantani_noon_puresky", "kloofendal_43d_clear_puresky", "rustig_koppie_puresky", "venice_sunset"],
- "hdris": ["overcast", "forest"],
- "models": ["tree", "fern", "shrub", "boulder", "rock", "plant", "grass"]}
+{"v": 2, "per": 0, "tex_res": "1k",
+ "textures_ids": ["red_laterite_soil_stones", "forest_leaves_02", "forest_ground_05", "brown_mud_leaves_01", "concrete_floor_worn_001", "beige_wall_001", "rock_tile_floor", "pavement_02", "granite_tile", "corrugated_iron_02", "bark_brown_02", "ganges_river_pebbles", "dry_riverbed_rock", "rocky_trail", "asphalt_02", "rocks_ground_02", "aerial_rocks_02"],
+ "hdris_ids": ["kloofendal_48d_partly_cloudy_puresky", "qwantani_noon_puresky", "overcast_soil_puresky", "kloofendal_43d_clear_puresky"],
+ "models_ids": ["tree_small_02", "island_tree_02", "island_tree_01", "fern_02", "grass_medium_01", "boulder_01", "rock_moss_set_02"]}
