@@ -15,8 +15,15 @@ jobs:
           import json, urllib.request, urllib.parse, re, os
           cfg = json.load(open('../render/fetch_commons.json'))
           UA = {'User-Agent': 'CharithraReelBot/1.0 (educational video; github Dattaharshithreddy)'}
+          import time
           def get(u):
-              return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+              for k in range(6):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read(); time.sleep(1.5); return r
+                  except urllib.error.HTTPError as e:
+                      if e.code != 429: raise
+                      time.sleep(20 * (k + 1))
+              raise Exception('429 forever')
           meta = []
           for q in cfg['queries']:
               api = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': cfg['per'], 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size', 'iiurlwidth': 1600})
@@ -38,7 +45,7 @@ jobs:
       - name: Push to assets branch
         run: |
           cd out
-          git init -q && git checkout -q -b saranam-assets
+          git init -q && git checkout -q -b $(python3 -c "import json;print(json.load(open('../render/fetch_commons.json')).get('branch','saranam-assets'))")
           git config user.name bot && git config user.email bot@users.noreply.github.com
           git add -A && git commit -qm "commons images"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" saranam-assets
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:$(python3 -c "import json;print(json.load(open('../render/fetch_commons.json')).get('branch','saranam-assets'))")
