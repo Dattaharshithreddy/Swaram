@@ -1,0 +1,22 @@
+name: Archive fetch (encrypted files from the private HF bucket -> branch archive-files)
+on:
+  push:
+    branches: [render/tirumala]
+    paths: [render/archive_fetch.json]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mkdir -p /tmp/a && cd /tmp/a
+          base="https://huggingface.co/buckets/HarshithReddy05/tirumala-reel/resolve"
+          for f in $(python3 -c "import json;print(' '.join(json.load(open('$GITHUB_WORKSPACE/render/archive_fetch.json'))['files']))"); do
+            mkdir -p "$(dirname "$f")"; curl -fsSL -H "Authorization: Bearer $HF_TOKEN" "$base/$f" -o "$f" && echo "got $f $(stat -c %s "$f")" || echo "FAIL $f"
+          done
+          git init -q && git checkout -q -b archive-files && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "encrypted archive files" && \
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" archive-files
