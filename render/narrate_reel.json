@@ -1,12 +1,14 @@
 {
  "reel": "sabhist",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/sabhist/audio2",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/sabhist/fix3",
  "env": {
   "SPEED_MOOD": "1.08",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
   "GPU": "1",
-  "STEPS": "32"
+  "STEPS": "32",
+  "ONLY": "2",
+  "PARTIAL": "1"
  },
- "v": 62
+ "v": 63
 }
