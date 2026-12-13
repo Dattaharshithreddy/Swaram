@@ -29,15 +29,19 @@ def squeeze(a):
     out.append(a[seg_start:(trail + 1) * w]); return np.concatenate(out)
 if os.environ.get('PARTIAL'):   # single-sentence fixes: one file per requested sentence, to a scratch folder
     have_para = set(); [sf.write(f'render-out/lines/s{p["i"]:02d}.wav', np.concatenate([squeeze(sf.read(wav[p['i']], dtype='float32')[0]), tail]), SR, subtype='PCM_16') for p in parts if p['i'] in wav]   # tail = digital silence, so the preview splits per sentence
+SENT = []; T0 = 0.0   # exact sentence times inside the joined narration (paragraph files in order)
 for para in sorted(have_para):
-    chunks = []
+    chunks = []; t = 0.0
     for p in [p for p in parts if p['para'] == para]:
         a, sr = sf.read(wav[p['i']], dtype='float32'); assert sr == SR, sr
         if a.ndim > 1: a = a.mean(1)
-        a = squeeze(a); chunks += [a, np.zeros(int(p['gap_after'] * SR), np.float32) if p.get('gap_after') else gap]
-    out = np.concatenate(chunks[:-1] + [tail])
+        a = squeeze(a); g = np.zeros(int(p['gap_after'] * SR), np.float32) if p.get('gap_after') else gap
+        SENT.append({'i': p['i'], 'para': para, 'start': round(T0 + t, 4), 'end': round(T0 + t + len(a) / SR, 4)}); t += (len(a) + len(g)) / SR
+        chunks += [a, g]
+    out = np.concatenate(chunks[:-1] + [tail]); T0 += len(out) / SR
     sf.write(f'render-out/lines/l{para + 1:02d}.wav', out, SR, subtype='PCM_16')
     print(f'l{para + 1:02d}', round(len(out) / SR, 2), 's')
+import json as _j; _j.dump(SENT, open('render-out/lines/sent.json', 'w'))
 api = HfApi(token=os.environ['HF_TOKEN'])
 api.sync_bucket('render-out/lines', os.environ.get('AUDIO_DEST', 'hf://buckets/HarshithReddy05/tirumala-reel/audio'), quiet=True)
 print('uploaded', len(os.listdir('render-out/lines')), 'line files')

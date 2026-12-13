@@ -52,11 +52,11 @@ jobs:
           python3 scripts/tirumala_assemble.py > a.txt 2>&1 || { echo "::error title=Lines::$(tail -15 a.txt | tr '\n' '\r' | sed 's/\r/%0A/g')"; exit 1; }
           echo "::notice title=Lines::$(tail -16 a.txt | tr '\n' '\r' | sed 's/\r/%0A/g')"
           cd render-out/lines && ls *.wav | sort | sed "s/.*/file '&'/" > l.txt
-          ffmpeg -y -v error -f concat -safe 0 -i l.txt -af "loudnorm=I=-14:TP=-1.5" -c:a libmp3lame -b:a 192k /tmp/narr.mp3
+          ffmpeg -y -v error -f concat -safe 0 -i l.txt -af "loudnorm=I=-14:TP=-1.5" -c:a libmp3lame -b:a 192k /tmp/narr.mp3; cp sent.json /tmp/sent.json 2>/dev/null || echo '[]' > /tmp/sent.json
           openssl rand -hex 32 > /tmp/k.txt
           openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/narr.mp3 -out /tmp/narr.mp3.enc -pass file:/tmp/k.txt
           openssl pkeyutl -encrypt -pubin -inkey $GITHUB_WORKSPACE/mobile/scripts/tirumala_pub.pem -in /tmp/k.txt -out /tmp/k.enc
           rm -f /tmp/k.txt /tmp/narr.mp3; cd $GITHUB_WORKSPACE/mobile && rm -rf render-out
           cd $GITHUB_WORKSPACE && git config user.name "swaram-bot" && git config user.email "actions@users.noreply.github.com"
-          git checkout -q --orphan preview-tmp && git rm -rf -q . && cp /tmp/narr.mp3.enc /tmp/k.enc . && git add narr.mp3.enc k.enc
+          git checkout -q --orphan preview-tmp && git rm -rf -q . && cp /tmp/narr.mp3.enc /tmp/k.enc /tmp/sent.json . && git add narr.mp3.enc k.enc sent.json
           git commit -q -m "encrypted narration ${{ steps.cfg.outputs.reel }}" && git push -q -f origin HEAD:${{ steps.cfg.outputs.reel }}-audio
