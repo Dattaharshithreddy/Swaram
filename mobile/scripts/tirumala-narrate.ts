@@ -7,6 +7,7 @@
  */
 import { execSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { bytesToBase64, pushNotebook, runOutputs, runStatus } from '../src/edge/kaggle.ts';
 
 const auth = { username: process.env.KAGGLE_USERNAME ?? '', token: process.env.KAGGLE_API_TOKEN ?? '' };
@@ -76,6 +77,19 @@ nb.cells.splice(1, 0, { cell_type: 'code', metadata: {}, outputs: [], execution_
 `    _ws = []\n    for _x in _sel:\n        _w, _ = _lr.load(_x[1], sr=24000, mono=True); _w, _ = _lr.effects.trim(_w, top_db=35); _ws += [_w, _gap]\n` +
 `    _sf.write(f'/kaggle/working/ref_{_e}.wav', _np.concatenate(_ws[:-1]), 24000)\n` +
 `    APP_RENDER['voices']['datta_' + _e] = dict(APP_RENDER['voices']['datta'], text=' '.join(_x[2] for _x in _sel), wav_base64=base64.b64encode(open(f'/kaggle/working/ref_{_e}.wav', 'rb').read()).decode())\n` +
+(existsSync('moodpack/texts.json') ? (() => {   // optional mood pack (old Swaram server mood clips): overrides the base and mood references
+  const T = JSON.parse(readFileSync('moodpack/texts.json', 'utf-8')) as Record<string, string>;
+  const MAP: Record<string, string> = { SAD: 'sad', ANGER: 'angry', FEAR: 'fearful', SURPRISE: 'surprised', HAPPY: 'happy', DISGUST: 'disgusted', BOOK: 'calm' };
+  const keep = process.env.PACK_CKPT === '1';
+  let py = '';
+  for (const [e, v] of Object.entries(MAP)) {
+    if (!existsSync(`moodpack/${e}.wav`)) continue;
+    const b = bytesToBase64(new Uint8Array(readFileSync(`moodpack/${e}.wav`)));
+    py += `APP_RENDER['voices']['datta_${v}'] = dict(APP_RENDER['voices']['datta'], text=${JSON.stringify(T[e])}, wav_base64='${b}'${keep ? '' : ', ckpt_name=None'})\n`;
+    if (e === 'BOOK') py += `APP_RENDER['voices']['datta'] = dict(APP_RENDER['voices']['datta_${v}'])\n`;
+  }
+  return py + "print('mood pack voices:', sorted(APP_RENDER['voices']))\n";
+})() : '') +
 `for _p in APP_RENDER['parts']:\n    _e = _MOODS.get(_LINE_MOOD.get(str(_p['i'])) or _LINE_MOOD.get(_p['i'], ''))\n    if _e and ('datta_' + _e) in APP_RENDER['voices']: _p['voice'] = 'datta_' + _e; _p['speed'] = ${process.env.SPEED_MOOD ?? '1.0'}\n` +
 `print('lines with a mood clip:', sum(_p['voice'] != 'datta' for _p in APP_RENDER['parts']), 'of', len(APP_RENDER['parts']))` });
 

@@ -26,6 +26,14 @@ jobs:
           echo "reel=$(python3 -c "import json;print(json.load(open('render/narrate_reel.json'))['reel'])")" >> $GITHUB_OUTPUT
           echo "dest=$(python3 -c "import json;print(json.load(open('render/narrate_reel.json'))['dest'])")" >> $GITHUB_OUTPUT
           python3 -c "import json;[print(f'{k}={v}') for k,v in json.load(open('render/narrate_reel.json')).get('env',{}).items()]" >> $GITHUB_ENV
+      - name: Mood pack (optional, encrypted)
+        if: env.MOOD_PACK != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python3 -c "from huggingface_hub import HfApi;HfApi().sync_bucket('hf://buckets/HarshithReddy05/tirumala-reel/keys','/tmp/keys',quiet=True)"
+          openssl enc -d -aes-256-cbc -pbkdf2 -in mobile/scripts/moodpack_${MOOD_PACK}.tar.enc -out /tmp/mp.tar -pass file:/tmp/keys/asset.key && tar xf /tmp/mp.tar -C mobile && rm -rf /tmp/keys /tmp/mp.tar && ls mobile/moodpack
       - name: Narrate on Kaggle
         working-directory: mobile
         env:
