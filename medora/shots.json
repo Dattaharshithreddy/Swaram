@@ -1,0 +1,19 @@
+{
+ "style": "hyper-detailed cinematic 3D medical render, octane render, glossy subsurface scattering, shallow depth of field, dramatic rim light, dark teal blue background, volumetric light, documentary science visualization, 8k",
+ "neg": "text, letters, words, numbers, watermark, logo, label, caption, signature, blurry, lowres, deformed, extra fingers, cartoon, gore, blood splatter, ugly",
+ "shots": [
+  ["s01", "young Indian man in his 30s holding his temples with both hands, eyes closed, semi-transparent glowing head revealing a softly glowing brain, dark moody studio, cinematic portrait"],
+  ["s02", "inside a healthy human artery, tunnel view, smooth pink artery wall, many glossy red blood cells flowing toward camera, warm red glow, microscopic world"],
+  ["s03", "cross-section of a human artery under high pressure, the artery wall stretched thin and glowing hot orange red, red blood cells packed tightly and pushing hard against the wall"],
+  ["s04", "calm Indian office worker sitting at a desk with a laptop, relaxed face, his chest semi-transparent showing a glowing anatomical red heart beating hard inside, cool blue office light"],
+  ["s05", "top-down view of a large crowd of people walking in a city plaza, some people with glowing red hearts visible through their bodies, cinematic dusk light"],
+  ["s06", "cut-away of a damaged human artery, thick stiff narrowed wall with yellow fatty plaque, very small channel left for red blood cells, tense red lighting"],
+  ["s07", "pair of anatomical human kidneys floating in dark space, fine red blood vessels branching across them, some vessels glowing inflamed red"],
+  ["s08", "extreme close-up of a human eye retina, branching retinal blood vessels across the orange fundus, some vessels swollen and glowing red"],
+  ["s09", "anatomical human brain floating in dark space with its network of red blood vessels, one vessel glowing bright red with a small burst of light"],
+  ["s10", "hospital emergency room corridor at night, blurred doctors rushing with a stretcher, red and blue emergency lights, motion blur, cinematic"],
+  ["s11", "Indian man on a sofa scrolling his phone, ignoring an unused digital blood pressure monitor with cuff lying on the coffee table in the foreground, evening home light"],
+  ["s12", "close-up of a blood pressure cuff wrapped on a human upper arm connected to a white digital blood pressure monitor with a blank glowing screen, clean clinical light"],
+  ["s13", "anatomical human heart glowing red in dark teal space, surrounded by branching arteries, heroic cinematic lighting"]
+ ]
+}

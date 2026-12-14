@@ -1,0 +1,29 @@
+name: Medora visuals (Kaggle)
+on:
+  push:
+    branches: [medora-gen]
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate on Kaggle
+        working-directory: mobile
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: node --experimental-strip-types scripts/medora-visuals.ts 2>&1 | grep -v -i warning | tee out.txt
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cp mobile/out.txt /tmp/pub/log.txt || true
+          [ -f mobile/render-out/medora.zip ] && cd /tmp/pub && unzip -q $GITHUB_WORKSPACE/mobile/render-out/medora.zip || true
+          cd $GITHUB_WORKSPACE && git config user.name swaram-bot && git config user.email actions@users.noreply.github.com
+          git checkout --orphan medora-visuals-tmp && git rm -rf -q . && cp /tmp/pub/* . && git add -A
+          git commit -q -m "medora visuals $(date -u +%FT%TZ)" && git push -f origin HEAD:medora-visuals
