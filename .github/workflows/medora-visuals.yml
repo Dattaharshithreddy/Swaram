@@ -18,6 +18,7 @@ jobs:
         env:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          FETCH_ONLY: "1"
         run: node --experimental-strip-types scripts/medora-visuals.ts 2>&1 | grep -v -i warning | tee out.txt
       - name: Publish
         if: always()
