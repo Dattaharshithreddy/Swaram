@@ -1,0 +1,32 @@
+name: Medora visuals (CPU)
+on:
+  push:
+    branches: [medora-cpu]
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q diffusers transformers accelerate safetensors
+          python medora/gen_cpu.py ${{ matrix.shot }}
+      - name: Publish
+        run: |
+          git config user.name swaram-bot; git config user.email actions@users.noreply.github.com
+          cp -r pub /tmp/pub
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf /tmp/o && git clone -q --depth 1 -b medora-stills https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} /tmp/o 2>/dev/null || { mkdir -p /tmp/o && cd /tmp/o && git init -q && git checkout -q -b medora-stills && git remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}; }
+            cd /tmp/o && cp /tmp/pub/* . && git add -A && git -c user.name=swaram-bot -c user.email=actions@users.noreply.github.com commit -q -m "${{ matrix.shot }}" && git push -q origin HEAD:medora-stills && break
+            cd /; sleep $((RANDOM % 15 + 5))
+          done
