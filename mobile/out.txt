@@ -1,0 +1,12 @@
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+0 min unknown  
+
+file:///home/runner/work/Swaram/Swaram/mobile/scripts/medora-visuals.ts:31
+  throw new Error(`ended as ${state}`);
+        ^
+
+Error: ended as unknown
+    at file:///home/runner/work/Swaram/Swaram/mobile/scripts/medora-visuals.ts:31:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.5
