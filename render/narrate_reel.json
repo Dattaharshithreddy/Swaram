@@ -1,14 +1,14 @@
 {
  "reel": "puri",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/puri/fixasalu",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/puri/fix35",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
   "GPU": "1",
   "STEPS": "32",
-  "ONLY": "18,34",
+  "ONLY": "35",
   "PARTIAL": "1"
  },
- "v": 73
+ "v": 74
 }
