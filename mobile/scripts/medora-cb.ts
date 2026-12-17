@@ -49,7 +49,7 @@ print('ALL DONE')
 const code = `
 import subprocess, sys
 open('/kaggle/working/gen.py', 'w').write(${JSON.stringify(inner)})
-r = subprocess.run('pip install -q uv && uv venv -p 3.11 /kaggle/working/cb && uv pip install --python /kaggle/working/cb/bin/python torch==2.6.0 torchaudio==2.6.0 chatterbox-tts librosa soundfile 2>&1 | tail -15 && /kaggle/working/cb/bin/python -c "import torch, chatterbox; print(torch.__version__, torch.cuda.is_available())"', shell=True)
+r = subprocess.run('pip install -q uv && uv venv -p 3.11 /kaggle/working/cb && uv pip install --python /kaggle/working/cb/bin/python torch==2.6.0 torchaudio==2.6.0 "numpy<1.26" setuptools wheel cython 2>&1 | tail -3 && uv pip install --python /kaggle/working/cb/bin/python --no-build-isolation chatterbox-tts librosa soundfile 2>&1 | tail -15 && /kaggle/working/cb/bin/python -c "import torch, chatterbox; print(torch.__version__, torch.cuda.is_available())"', shell=True)
 print('install', r.returncode, flush=True)
 r = subprocess.run(['/kaggle/working/cb/bin/python', '/kaggle/working/gen.py'])
 print('gen', r.returncode)
