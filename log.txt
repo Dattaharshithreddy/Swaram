@@ -1,0 +1,8 @@
+got aws-archive/claude/reels/follow-the-salt-en-final.mp4 71016509
+got aws-archive/claude/reels/follow-the-salt-en-xray.mp4 65111846
+got aws-archive/claude/reels/follow-the-sugar-public.mp4 54649327
+got aws-archive/claude/reels/know-diabetes.mp4 18970659
+encrypted ./aws-archive/claude/reels/know-diabetes.mp4
+encrypted ./aws-archive/claude/reels/follow-the-sugar-public.mp4
+encrypted ./aws-archive/claude/reels/follow-the-salt-en-xray.mp4
+encrypted ./aws-archive/claude/reels/follow-the-salt-en-final.mp4
