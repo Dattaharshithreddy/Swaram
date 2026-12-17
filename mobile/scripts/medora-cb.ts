@@ -48,7 +48,7 @@ with zipfile.ZipFile('/kaggle/working/medora-cb.zip', 'w') as z:
     for f in sorted(os.listdir('/kaggle/working/out')): z.write('/kaggle/working/out/' + f, f)
 print('ALL DONE')
 `;
-const nb = { cells: [{ cell_type: 'code', source: code, metadata: {}, outputs: [], execution_count: null }], metadata: {}, nbformat: 4, nbformat_minor: 5 };
+const nb = { cells: [{ cell_type: 'code', source: code, metadata: {}, outputs: [], execution_count: null }], metadata: { kernelspec: { name: 'python3', display_name: 'Python 3', language: 'python' }, language_info: { name: 'python' } }, nbformat: 4, nbformat_minor: 5 };
 const slug = 'swaram-medora-cb';
 const t0 = Date.now();
 for (let w = 0; ; w++) {
