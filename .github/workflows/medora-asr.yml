@@ -20,6 +20,6 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           set +e
-          node --experimental-strip-types scripts/medora-asr.ts > out.txt 2>&1; echo "exit $?" >> out.txt
+          export ASR_SRC=$(python3 -c "import json;print(json.load(open('../render/medora_asr.json')).get('src','swaram-medora-cb'))"); node --experimental-strip-types scripts/medora-asr.ts > out.txt 2>&1; echo "exit $?" >> out.txt
           mkdir -p /tmp/p && cp out.txt /tmp/p/log.txt && cp render-out/asr.json /tmp/p/ 2>/dev/null
           cd /tmp/p && git init -q && git checkout -q -b medora-asr && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm asr && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" medora-asr

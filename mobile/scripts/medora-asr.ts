@@ -20,7 +20,7 @@ import shutil; shutil.rmtree('/kaggle/working/w')
 const nb = { cells: [{ cell_type: 'code', source: code, metadata: {}, outputs: [], execution_count: null }], metadata: { kernelspec: { name: 'python3', display_name: 'Python 3', language: 'python' }, language_info: { name: 'python' } }, nbformat: 4, nbformat_minor: 5 };
 const slug = 'swaram-medora-asr';
 for (let w = 0; ; w++) {
-  try { await pushNotebook(auth, slug, nb as never, { gpu: true, internet: true, timeoutSeconds: 3600, kernelSources: ['swaram-medora-cb'] }); break; }
+  try { await pushNotebook(auth, slug, nb as never, { gpu: true, internet: true, timeoutSeconds: 3600, kernelSources: [process.env.ASR_SRC ?? 'swaram-medora-cb'] }); break; }
   catch (e) { if (!String(e).includes('GPU session count') || w > 48) throw e; await new Promise((r) => setTimeout(r, 300000)); }
 }
 let state = '';
