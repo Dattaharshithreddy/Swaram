@@ -9,6 +9,8 @@ const DS = process.env.DATASET ?? 'swaram-pro-mvo2m5ibur5';
 const L = JSON.parse(readFileSync('scripts/medora_bp_lines.json', 'utf-8')).lines as { i: number; tts: string }[];
 const inner = `
 import glob, os, json, random, zipfile, torch, numpy as np, soundfile as sf, librosa as lr
+import perth
+if getattr(perth, 'PerthImplicitWatermarker', None) is None: perth.PerthImplicitWatermarker = perth.DummyWatermarker
 from chatterbox.tts import ChatterboxTTS
 LINES = ${JSON.stringify(L)}
 m = glob.glob('/kaggle/input/**/metadata.csv', recursive=True); assert m, glob.glob('/kaggle/input/**', recursive=True)[:40]
