@@ -13,6 +13,8 @@ jobs:
       - env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
+          set +e
+          exec > >(tee /tmp/log.txt) 2>&1
           mkdir -p /tmp/a && cd /tmp/a
           base="https://huggingface.co/buckets/HarshithReddy05/tirumala-reel/resolve"
           for f in $(python3 -c "import json;print(' '.join(json.load(open('$GITHUB_WORKSPACE/render/medora_fetch.json'))['files']))"); do
@@ -25,5 +27,6 @@ jobs:
             openssl pkeyutl -encrypt -pubin -inkey $GITHUB_WORKSPACE/mobile/scripts/medora_pub.pem -in /tmp/k.txt -out "$f.key.enc"
             rm -f "$f" /tmp/k.txt; echo "encrypted $f"
           done
+          cp /tmp/log.txt /tmp/a/log.txt; ls -la /tmp/a
           git init -q && git checkout -q -b medora-files && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "encrypted archive files" && \
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" medora-files
