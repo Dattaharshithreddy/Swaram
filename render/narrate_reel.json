@@ -1,14 +1,14 @@
 {
  "reel": "mahant",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/mahant/fix1",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/mahant/fix2",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
   "GPU": "1",
   "STEPS": "32",
-  "ONLY": "17,18,19,20,21,40,41",
+  "ONLY": "25",
   "PARTIAL": "1"
  },
- "v": 77
+ "v": 78
 }
