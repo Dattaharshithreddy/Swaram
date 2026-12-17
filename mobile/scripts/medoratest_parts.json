@@ -1,0 +1,32 @@
+[
+ {
+  "i": 0,
+  "para": 0,
+  "mood": "story",
+  "voice": "datta",
+  "text": "Every second, our heart pumps blood throughout our body.",
+  "speed": 1.0,
+  "tts": "Every second, our heart pumps blood throughout our body.",
+  "show": "Every second, our heart pumps blood throughout our body."
+ },
+ {
+  "i": 1,
+  "para": 1,
+  "mood": "story",
+  "voice": "datta",
+  "text": "Blood pressure is the force of blood pushing against the walls of our arteries.",
+  "speed": 1.0,
+  "tts": "Blood pressure is the force of blood pushing against the walls of our arteries.",
+  "show": "Blood pressure is the force of blood pushing against the walls of our arteries."
+ },
+ {
+  "i": 2,
+  "para": 2,
+  "mood": "story",
+  "voice": "datta",
+  "text": "Remember, hypertension may not give you warning signs, but regular checking can help detect it early.",
+  "speed": 1.0,
+  "tts": "Remember, hypertension may not give you warning signs, but regular checking can help detect it early.",
+  "show": "Remember, hypertension may not give you warning signs, but regular checking can help detect it early."
+ }
+]
