@@ -1,0 +1,38 @@
+name: Medora narration (Chatterbox, own voice)
+on:
+  push:
+    branches: [render/medora]
+    paths: [render/medora_cb.json]
+permissions:
+  contents: write
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Narrate on Kaggle
+        working-directory: mobile
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set +e
+          node --experimental-strip-types scripts/medora-cb.ts > out.txt 2>&1; echo "exit $?" >> out.txt
+          grep -v -i -e warning -e reparsing out.txt | tail -40
+      - name: Encrypted hand-off
+        if: always()
+        run: |
+          mkdir -p /tmp/p && cd /tmp/p
+          cp $GITHUB_WORKSPACE/mobile/out.txt log.txt || true
+          if [ -f $GITHUB_WORKSPACE/mobile/render-out/medora-cb.zip ]; then
+            openssl rand -hex 32 > /tmp/k.txt
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in $GITHUB_WORKSPACE/mobile/render-out/medora-cb.zip -out cb.zip.enc -pass file:/tmp/k.txt
+            openssl pkeyutl -encrypt -pubin -inkey $GITHUB_WORKSPACE/mobile/scripts/medora_pub.pem -in /tmp/k.txt -out cb.key.enc
+            rm -f /tmp/k.txt
+          fi
+          git init -q && git checkout -q -b medora-voice && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "medora voice (encrypted)" && \
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" medora-voice

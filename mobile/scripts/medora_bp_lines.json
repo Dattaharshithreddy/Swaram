@@ -1,0 +1,296 @@
+{
+ "heads": [
+  "Introduction",
+  "What is Hypertension?",
+  "Causes and Risk Factors",
+  "Signs and Symptoms",
+  "Complications of Hypertension",
+  "Prevention and Lifestyle Modifications",
+  "Treatment",
+  "Conclusion"
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "para": 0,
+   "text": "Every second, our heart pumps blood throughout our body.",
+   "tts": "Every second, our heart pumps blood throughout our body."
+  },
+  {
+   "i": 1,
+   "para": 0,
+   "text": "Blood carries oxygen and nutrients to all our organs.",
+   "tts": "Blood carries oxygen and nutrients to all our organs."
+  },
+  {
+   "i": 2,
+   "para": 0,
+   "text": "But what happens when the pressure of blood inside our arteries becomes too high?",
+   "tts": "But what happens when the pressure of blood inside our arteries becomes too high?"
+  },
+  {
+   "i": 3,
+   "para": 0,
+   "text": "This condition is called Hypertension, commonly known as high blood pressure.",
+   "tts": "This condition is called Hypertension, commonly known as high blood pressure."
+  },
+  {
+   "i": 4,
+   "para": 0,
+   "text": "It is also called the Silent Killer because many people do not experience any symptoms.",
+   "tts": "It is also called the Silent Killer because many people do not experience any symptoms."
+  },
+  {
+   "i": 5,
+   "para": 1,
+   "text": "Blood pressure is the force of blood pushing against the walls of our arteries.",
+   "tts": "Blood pressure is the force of blood pushing against the walls of our arteries."
+  },
+  {
+   "i": 6,
+   "para": 1,
+   "text": "It is measured using two numbers.",
+   "tts": "It is measured using two numbers."
+  },
+  {
+   "i": 7,
+   "para": 1,
+   "text": "The first number is called systolic blood pressure. It measures the pressure when the heart contracts.",
+   "tts": "The first number is called systolic blood pressure. It measures the pressure when the heart contracts."
+  },
+  {
+   "i": 8,
+   "para": 1,
+   "text": "The second number is called diastolic blood pressure. It measures the pressure when the heart relaxes.",
+   "tts": "The second number is called diastolic blood pressure. It measures the pressure when the heart relaxes."
+  },
+  {
+   "i": 9,
+   "para": 1,
+   "text": "A blood pressure reading of 140 over 90 millimetres of mercury or higher on repeated measurements indicates hypertension in adults.",
+   "tts": "A blood pressure reading of one forty over ninety millimetres of mercury or higher on repeated measurements indicates hypertension in adults."
+  },
+  {
+   "i": 10,
+   "para": 2,
+   "text": "Several factors can increase the risk of hypertension.",
+   "tts": "Several factors can increase the risk of hypertension."
+  },
+  {
+   "i": 11,
+   "para": 2,
+   "text": "These include eating too much salt, lack of physical activity, unhealthy food habits, tobacco use, excessive alcohol consumption and long-term stress.",
+   "tts": "These include eating too much salt, lack of physical activity, unhealthy food habits, tobacco use, excessive alcohol consumption and long-term stress."
+  },
+  {
+   "i": 12,
+   "para": 2,
+   "text": "Age, family history, diabetes and kidney disease can also increase the risk.",
+   "tts": "Age, family history, diabetes and kidney disease can also increase the risk."
+  },
+  {
+   "i": 13,
+   "para": 2,
+   "text": "Sometimes, hypertension develops without any clear cause.",
+   "tts": "Sometimes, hypertension develops without any clear cause."
+  },
+  {
+   "i": 14,
+   "para": 3,
+   "text": "One important thing about hypertension is that most people do not experience any symptoms.",
+   "tts": "One important thing about hypertension is that most people do not experience any symptoms."
+  },
+  {
+   "i": 15,
+   "para": 3,
+   "text": "A person may feel completely normal even when their blood pressure is high.",
+   "tts": "A person may feel completely normal even when their blood pressure is high."
+  },
+  {
+   "i": 16,
+   "para": 3,
+   "text": "Some people with very high blood pressure may experience headaches, dizziness, blurred vision or chest discomfort.",
+   "tts": "Some people with very high blood pressure may experience headaches, dizziness, blurred vision or chest discomfort."
+  },
+  {
+   "i": 17,
+   "para": 3,
+   "text": "Therefore, regular blood pressure checking is very important.",
+   "tts": "Therefore, regular blood pressure checking is very important."
+  },
+  {
+   "i": 18,
+   "para": 3,
+   "text": "Do not wait for symptoms to appear.",
+   "tts": "Do not wait for symptoms to appear."
+  },
+  {
+   "i": 19,
+   "para": 4,
+   "text": "If high blood pressure remains uncontrolled for a long time, it can damage important organs.",
+   "tts": "If high blood pressure remains uncontrolled for a long time, it can damage important organs."
+  },
+  {
+   "i": 20,
+   "para": 4,
+   "text": "It makes the heart work harder and increases the risk of heart attack and heart failure.",
+   "tts": "It makes the heart work harder and increases the risk of heart attack and heart failure."
+  },
+  {
+   "i": 21,
+   "para": 4,
+   "text": "It can damage blood vessels in the brain and cause a stroke.",
+   "tts": "It can damage blood vessels in the brain and cause a stroke."
+  },
+  {
+   "i": 22,
+   "para": 4,
+   "text": "It can also damage the kidneys and affect vision.",
+   "tts": "It can also damage the kidneys and affect vision."
+  },
+  {
+   "i": 23,
+   "para": 4,
+   "text": "This is why early detection and proper treatment are essential.",
+   "tts": "This is why early detection and proper treatment are essential."
+  },
+  {
+   "i": 24,
+   "para": 5,
+   "text": "The good news is that hypertension can often be controlled.",
+   "tts": "The good news is that hypertension can often be controlled."
+  },
+  {
+   "i": 25,
+   "para": 5,
+   "text": "Follow a healthy lifestyle.",
+   "tts": "Follow a healthy lifestyle."
+  },
+  {
+   "i": 26,
+   "para": 5,
+   "text": "Eat more fruits and vegetables.",
+   "tts": "Eat more fruits and vegetables."
+  },
+  {
+   "i": 27,
+   "para": 5,
+   "text": "Reduce salt and processed foods.",
+   "tts": "Reduce salt and processed foods."
+  },
+  {
+   "i": 28,
+   "para": 5,
+   "text": "Do regular physical activity, such as walking.",
+   "tts": "Do regular physical activity, such as walking."
+  },
+  {
+   "i": 29,
+   "para": 5,
+   "text": "Maintain a healthy body weight and manage stress.",
+   "tts": "Maintain a healthy body weight and manage stress."
+  },
+  {
+   "i": 30,
+   "para": 5,
+   "text": "Avoid tobacco and limit alcohol.",
+   "tts": "Avoid tobacco and limit alcohol."
+  },
+  {
+   "i": 31,
+   "para": 5,
+   "text": "Check your blood pressure regularly.",
+   "tts": "Check your blood pressure regularly."
+  },
+  {
+   "i": 32,
+   "para": 5,
+   "text": "Small healthy changes can make a big difference to your health.",
+   "tts": "Small healthy changes can make a big difference to your health."
+  },
+  {
+   "i": 33,
+   "para": 6,
+   "text": "Sometimes, lifestyle changes alone may not be enough.",
+   "tts": "Sometimes, lifestyle changes alone may not be enough."
+  },
+  {
+   "i": 34,
+   "para": 6,
+   "text": "Doctors may prescribe medicines such as amlodipine, telmisartan, enalapril or diuretics, depending on the patient's condition.",
+   "tts": "Doctors may prescribe medicines such as amlodipine, telmisartan, enalapril or diuretics, depending on the patient's condition."
+  },
+  {
+   "i": 35,
+   "para": 6,
+   "text": "These medicines help lower blood pressure through different mechanisms.",
+   "tts": "These medicines help lower blood pressure through different mechanisms."
+  },
+  {
+   "i": 36,
+   "para": 6,
+   "text": "Take medicines exactly as prescribed.",
+   "tts": "Take medicines exactly as prescribed."
+  },
+  {
+   "i": 37,
+   "para": 6,
+   "text": "Never stop treatment or change the dose without consulting your doctor.",
+   "tts": "Never stop treatment or change the dose without consulting your doctor."
+  },
+  {
+   "i": 38,
+   "para": 6,
+   "text": "Regular follow-up helps keep blood pressure under control.",
+   "tts": "Regular follow-up helps keep blood pressure under control."
+  },
+  {
+   "i": 39,
+   "para": 7,
+   "text": "Remember, hypertension may not give you warning signs, but regular checking can help detect it early.",
+   "tts": "Remember, hypertension may not give you warning signs, but regular checking can help detect it early."
+  },
+  {
+   "i": 40,
+   "para": 7,
+   "text": "Know your numbers.",
+   "tts": "Know your numbers."
+  },
+  {
+   "i": 41,
+   "para": 7,
+   "text": "Follow a healthy lifestyle.",
+   "tts": "Follow a healthy lifestyle."
+  },
+  {
+   "i": 42,
+   "para": 7,
+   "text": "Take your medicines as prescribed.",
+   "tts": "Take your medicines as prescribed."
+  },
+  {
+   "i": 43,
+   "para": 7,
+   "text": "Protect your heart, protect your brain and protect your kidneys.",
+   "tts": "Protect your heart, protect your brain and protect your kidneys."
+  },
+  {
+   "i": 44,
+   "para": 7,
+   "text": "Control your blood pressure and live a healthier life.",
+   "tts": "Control your blood pressure and live a healthier life."
+  },
+  {
+   "i": 45,
+   "para": 7,
+   "text": "Thank you for watching.",
+   "tts": "Thank you for watching."
+  },
+  {
+   "i": 46,
+   "para": 7,
+   "text": "Stay healthy and stay aware!",
+   "tts": "Stay healthy and stay aware!"
+  }
+ ]
+}
