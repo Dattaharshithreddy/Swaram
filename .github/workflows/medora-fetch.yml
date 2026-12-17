@@ -1,0 +1,29 @@
+name: Medora fetch (encrypted, branch medora-files)
+on:
+  push:
+    branches: [render/medora]
+    paths: [render/medora_fetch.json]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mkdir -p /tmp/a && cd /tmp/a
+          base="https://huggingface.co/buckets/HarshithReddy05/tirumala-reel/resolve"
+          for f in $(python3 -c "import json;print(' '.join(json.load(open('$GITHUB_WORKSPACE/render/medora_fetch.json'))['files']))"); do
+            mkdir -p "$(dirname "$f")"; curl -fsSL -H "Authorization: Bearer $HF_TOKEN" "$base/$f" -o "$f" && echo "got $f $(stat -c %s "$f")" || echo "FAIL $f"
+          done
+          # plain files (e.g. narration wavs) are encrypted here and the plain copy deleted: nothing readable reaches the public branch
+          for f in $(find . -type f ! -name '*.enc'); do
+            k=$(openssl rand -hex 32); echo -n "$k" > /tmp/k.txt
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in "$f" -out "$f.enc" -pass file:/tmp/k.txt
+            openssl pkeyutl -encrypt -pubin -inkey $GITHUB_WORKSPACE/mobile/scripts/medora_pub.pem -in /tmp/k.txt -out "$f.key.enc"
+            rm -f "$f" /tmp/k.txt; echo "encrypted $f"
+          done
+          git init -q && git checkout -q -b medora-files && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "encrypted archive files" && \
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" medora-files
