@@ -21,6 +21,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           set +e
+          export $(python3 -c "import json;print(' '.join(f'{k}={v}' for k,v in json.load(open('../render/medora_cb.json')).get('env',{}).items()))")
           node --experimental-strip-types scripts/medora-cb.ts > out.txt 2>&1; echo "exit $?" >> out.txt
           grep -v -i -e warning -e reparsing out.txt | tail -40
       - name: Encrypted hand-off

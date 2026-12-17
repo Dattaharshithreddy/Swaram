@@ -6,7 +6,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pushNotebook, runOutputs, runStatus } from '../src/edge/kaggle.ts';
 const auth = { username: process.env.KAGGLE_USERNAME ?? '', token: process.env.KAGGLE_API_TOKEN ?? '' };
 const DS = process.env.DATASET ?? 'swaram-pro-mvo2m5ibur5';
-const L = JSON.parse(readFileSync('scripts/medora_bp_lines.json', 'utf-8')).lines as { i: number; tts: string }[];
+const ONLY = (process.env.ONLY ?? '').split(',').filter(Boolean).map(Number);
+const L = (JSON.parse(readFileSync('scripts/medora_bp_lines.json', 'utf-8')).lines as { i: number; tts: string }[]).filter((l) => !ONLY.length || ONLY.includes(l.i));
+const SEEDS = process.env.SEEDS ?? '11, 23, 37, 51';
 const inner = `
 import glob, os, json, random, zipfile, torch, numpy as np, soundfile as sf, librosa as lr
 import perth
@@ -35,7 +37,7 @@ os.makedirs('/kaggle/working/out', exist_ok=True)
 rep = []
 for L in LINES:
     t = L['tts']; exp = len(t.split()) * 0.36 + 0.5; best = None
-    for s in [11, 23, 37, 51]:
+    for s in [${SEEDS}]:
         torch.manual_seed(s); random.seed(s); np.random.seed(s)
         w = model.generate(t, audio_prompt_path='/kaggle/working/ref.wav', exaggeration=0.5, cfg_weight=0.45, temperature=0.7)
         d = w.shape[-1] / model.sr; err = abs(d - exp) / exp
@@ -58,7 +60,7 @@ print('gen', r.returncode)
 import shutil; shutil.rmtree('/kaggle/working/cb', ignore_errors=True)
 `;
 const nb = { cells: [{ cell_type: 'code', source: code, metadata: {}, outputs: [], execution_count: null }], metadata: { kernelspec: { name: 'python3', display_name: 'Python 3', language: 'python' }, language_info: { name: 'python' } }, nbformat: 4, nbformat_minor: 5 };
-const slug = 'swaram-medora-cb';
+const slug = process.env.SLUG ?? 'swaram-medora-cb';
 const t0 = Date.now();
 for (let w = 0; ; w++) {
   try { await pushNotebook(auth, slug, nb as never, { gpu: true, internet: true, timeoutSeconds: 5400, datasetSources: [DS] }); break; }
