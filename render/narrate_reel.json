@@ -1,6 +1,6 @@
 {
  "reel": "mahant",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/mahant/fix2",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/mahant/fix3",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
@@ -10,5 +10,5 @@
   "ONLY": "25",
   "PARTIAL": "1"
  },
- "v": 78
+ "v": 79
 }
