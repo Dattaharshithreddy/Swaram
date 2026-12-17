@@ -7,9 +7,7 @@ import { pushNotebook, runOutputs, runStatus } from '../src/edge/kaggle.ts';
 const auth = { username: process.env.KAGGLE_USERNAME ?? '', token: process.env.KAGGLE_API_TOKEN ?? '' };
 const DS = process.env.DATASET ?? 'swaram-pro-mvo2m5ibur5';
 const L = JSON.parse(readFileSync('scripts/medora_bp_lines.json', 'utf-8')).lines as { i: number; tts: string }[];
-const code = `
-import subprocess, sys
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'chatterbox-tts'], check=True)
+const inner = `
 import glob, os, json, random, zipfile, torch, numpy as np, soundfile as sf, librosa as lr
 from chatterbox.tts import ChatterboxTTS
 LINES = ${JSON.stringify(L)}
@@ -47,6 +45,15 @@ json.dump(rep, open('/kaggle/working/out/report.json', 'w'))
 with zipfile.ZipFile('/kaggle/working/medora-cb.zip', 'w') as z:
     for f in sorted(os.listdir('/kaggle/working/out')): z.write('/kaggle/working/out/' + f, f)
 print('ALL DONE')
+`;
+const code = `
+import subprocess, sys
+open('/kaggle/working/gen.py', 'w').write(${JSON.stringify(inner)})
+r = subprocess.run('pip install -q uv && uv venv -q -p 3.11 /kaggle/working/cb && VIRTUAL_ENV=/kaggle/working/cb uv pip install -q chatterbox-tts librosa soundfile', shell=True)
+print('install', r.returncode, flush=True)
+r = subprocess.run(['/kaggle/working/cb/bin/python', '/kaggle/working/gen.py'])
+print('gen', r.returncode)
+import shutil; shutil.rmtree('/kaggle/working/cb', ignore_errors=True)
 `;
 const nb = { cells: [{ cell_type: 'code', source: code, metadata: {}, outputs: [], execution_count: null }], metadata: { kernelspec: { name: 'python3', display_name: 'Python 3', language: 'python' }, language_info: { name: 'python' } }, nbformat: 4, nbformat_minor: 5 };
 const slug = 'swaram-medora-cb';
