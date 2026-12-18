@@ -1,14 +1,12 @@
 {
- "reel": "mahant",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/mahant/fix3",
+ "reel": "appaji",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/appaji/a1",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
   "GPU": "1",
-  "STEPS": "32",
-  "ONLY": "25",
-  "PARTIAL": "1"
+  "STEPS": "32"
  },
- "v": 79
+ "v": 80
 }
