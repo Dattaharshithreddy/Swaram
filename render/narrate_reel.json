@@ -1,12 +1,14 @@
 {
  "reel": "vaikunta",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/vaikunta/v1",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/vaikunta/fix1",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
   "GPU": "1",
-  "STEPS": "32"
+  "STEPS": "32",
+  "ONLY": "19",
+  "PARTIAL": "1"
  },
- "v": 82
+ "v": 83
 }
