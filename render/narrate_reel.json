@@ -1,6 +1,6 @@
 {
  "reel": "dhanushkodi",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/dhanushkodi/v2",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/dhanushkodi/v3",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
@@ -9,5 +9,5 @@
   "STEPS": "32",
   "MOOD_PACK": "gen1"
  },
- "v": 88
+ "v": 89
 }
