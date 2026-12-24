@@ -34,6 +34,7 @@ jobs:
           pip install -q huggingface_hub
           python3 -c "from huggingface_hub import HfApi;HfApi().sync_bucket('hf://buckets/HarshithReddy05/tirumala-reel/keys','/tmp/keys',quiet=True)"
           openssl enc -d -aes-256-cbc -pbkdf2 -in mobile/scripts/moodpack_${MOOD_PACK}.tar.enc -out /tmp/mp.tar -pass file:/tmp/keys/asset.key && tar xf /tmp/mp.tar -C mobile && rm -rf /tmp/keys /tmp/mp.tar && ls mobile/moodpack
+          pip install -q soundfile numpy scipy && python3 mobile/scripts/shrink_moodpack.py
       - name: Narrate on Kaggle
         working-directory: mobile
         env:
