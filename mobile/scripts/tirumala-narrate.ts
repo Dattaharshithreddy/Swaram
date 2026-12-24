@@ -46,7 +46,7 @@ const MOODS: Record<string, string> = { sad: 'sad', anger: 'angry', fear: 'fearf
 const job = {
   steps: Number(process.env.STEPS ?? 40), cfg: 2.0,
   voices: { datta: { text: refText, wav_base64: bytesToBase64(refWav), ckpt_name: ckpt } },   // reference filled in on Kaggle
-  parts: parts.map((p) => ({ i: p.i, voice: 'datta', text: (p as { tts?: string }).tts ?? p.text, speed: p.speed })),
+  parts: parts.map((p) => ({ i: p.i, voice: 'datta', text: (p as { tts?: string }).tts ?? p.text, speed: p.speed, mspeed: (p as { mspeed?: number }).mspeed ?? null })),
 };
 const nb = JSON.parse(readFileSync('../cloud/swaram_render.ipynb', 'utf-8'));
 nb.cells.splice(1, 0, { cell_type: 'code', metadata: {}, outputs: [], execution_count: null,
@@ -90,7 +90,7 @@ nb.cells.splice(1, 0, { cell_type: 'code', metadata: {}, outputs: [], execution_
   }
   return py + "print('mood pack voices:', sorted(APP_RENDER['voices']))\n";
 })() : '') +
-`for _p in APP_RENDER['parts']:\n    _e = _MOODS.get(_LINE_MOOD.get(str(_p['i'])) or _LINE_MOOD.get(_p['i'], ''))\n    if _e and ('datta_' + _e) in APP_RENDER['voices']: _p['voice'] = 'datta_' + _e; _p['speed'] = ${process.env.SPEED_MOOD ?? '1.0'}\n` +
+`for _p in APP_RENDER['parts']:\n    _e = _MOODS.get(_LINE_MOOD.get(str(_p['i'])) or _LINE_MOOD.get(_p['i'], ''))\n    if _e and ('datta_' + _e) in APP_RENDER['voices']: _p['voice'] = 'datta_' + _e; _p['speed'] = _p.get('mspeed') or ${process.env.SPEED_MOOD ?? '1.0'}\n` +
 `print('lines with a mood clip:', sum(_p['voice'] != 'datta' for _p in APP_RENDER['parts']), 'of', len(APP_RENDER['parts']))` });
 
 // 3. run it
