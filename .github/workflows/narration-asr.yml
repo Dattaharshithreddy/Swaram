@@ -1,0 +1,18 @@
+name: Narration word check (ASR, text only)
+on:
+  push:
+    branches: [render/tirumala]
+    paths: [render/asr.json]
+permissions:
+  contents: read
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q faster-whisper soundfile soxr
+          python3 mobile/scripts/narration_asr.py
