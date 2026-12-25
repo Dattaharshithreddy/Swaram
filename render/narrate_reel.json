@@ -1,14 +1,14 @@
 {
  "reel": "dhanushkodi",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/dhanushkodi/v5",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/dhanushkodi/v6",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
   "GPU": "1",
   "STEPS": "32",
-  "MOOD_PACK": "gen1",
-  "PACK_CKPT": "1"
+  "ONLY": "4,12",
+  "PARTIAL": "1"
  },
- "v": 91
+ "v": 92
 }
