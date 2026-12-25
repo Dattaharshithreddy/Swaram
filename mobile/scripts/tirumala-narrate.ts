@@ -46,7 +46,7 @@ const MOODS: Record<string, string> = { sad: 'sad', anger: 'angry', fear: 'fearf
 const job = {
   steps: Number(process.env.STEPS ?? 40), cfg: 2.0,
   voices: { datta: { text: refText, wav_base64: bytesToBase64(refWav), ckpt_name: ckpt } },   // reference filled in on Kaggle
-  parts: parts.map((p) => ({ i: p.i, voice: 'datta', text: (p as { tts?: string }).tts ?? p.text, speed: p.speed, mspeed: (p as { mspeed?: number }).mspeed ?? null })),
+  parts: parts.map((p) => ({ i: p.i, voice: 'datta', text: (p as { tts?: string }).tts ?? p.text, speed: p.speed, ...((p as { mspeed?: number }).mspeed ? { mspeed: (p as { mspeed?: number }).mspeed } : {}) })),
 };
 const nb = JSON.parse(readFileSync('../cloud/swaram_render.ipynb', 'utf-8'));
 nb.cells.splice(1, 0, { cell_type: 'code', metadata: {}, outputs: [], execution_count: null,
