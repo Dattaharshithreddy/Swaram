@@ -7,7 +7,7 @@
   "GAP": "0.26",
   "GPU": "1",
   "STEPS": "32",
-  "KSLUG": "dhanushkodi"
+  "FETCH_ONLY": "1"
  },
- "v": 97
+ "v": 98
 }
