@@ -94,14 +94,14 @@ nb.cells.splice(1, 0, { cell_type: 'code', metadata: {}, outputs: [], execution_
 `print('lines with a mood clip:', sum(_p['voice'] != 'datta' for _p in APP_RENDER['parts']), 'of', len(APP_RENDER['parts']))` });
 
 // 3. run it
-const slug = `swaram-${process.env.REEL ?? 'tirumala'}-narration`;
+const slug = `swaram-${process.env.KSLUG ?? process.env.REEL ?? 'tirumala'}-narration`;   // KSLUG reuses an existing notebook when Kaggle does not create a new one
 const t0 = Date.now();
 let pushed: { url?: string } = {};
 for (let w = 0; !process.env.FETCH_ONLY; w++) {   // Kaggle allows 2 GPU sessions at once; wait for a free slot (up to ~4 h)
   try { pushed = await pushNotebook(auth, slug, nb, { gpu: process.env.GPU !== '0', internet: true, timeoutSeconds: process.env.GPU === '0' ? 30000 : 5400, kernelSources: [TRAIN], datasetSources: datasets.map((d) => d.split('/').pop()!) }); break; }
   catch (e) { if (!String(e).includes('GPU session count') || w > 48) throw e; console.log('Kaggle GPU slots busy, waiting 5 min'); await new Promise((r) => setTimeout(r, 300000)); }
 }
-console.log('pushed', pushed.url ?? slug, parts.length, 'sentences');
+console.log('pushed', JSON.stringify(pushed).slice(0, 400), slug, parts.length, 'sentences');
 let state = '';
 for (let i = 0; i < (process.env.GPU === '0' ? 1000 : 260); i++) {
   await new Promise((r) => setTimeout(r, 20000));

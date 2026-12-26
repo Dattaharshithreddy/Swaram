@@ -1,12 +1,13 @@
 {
- "reel": "kalahasticpu",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/kalahasti/c1",
+ "reel": "kalahasti",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/kalahasti/v1",
  "env": {
   "SPEED_MOOD": "1.1",
   "MAX_PAUSE": "0.4",
   "GAP": "0.26",
-  "GPU": "0",
-  "STEPS": "32"
+  "GPU": "1",
+  "STEPS": "32",
+  "KSLUG": "dhanushkodi"
  },
- "v": 96
+ "v": 97
 }
