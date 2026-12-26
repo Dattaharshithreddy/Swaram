@@ -103,7 +103,7 @@ for (let w = 0; !process.env.FETCH_ONLY; w++) {   // Kaggle allows 2 GPU session
 }
 console.log('pushed', JSON.stringify(pushed).slice(0, 400), slug, parts.length, 'sentences');
 let state = '';
-for (let i = 0; i < (process.env.GPU === '0' ? 1000 : 260); i++) {
+for (let i = 0; i < (process.env.GPU === '0' ? 1000 : 900); i++) {
   await new Promise((r) => setTimeout(r, 20000));
   const s = await runStatus(auth, slug); state = s.state;
   if (i % 3 === 0) console.log(`${Math.round((Date.now() - t0) / 60000)} min`, s.state, s.message ?? '');

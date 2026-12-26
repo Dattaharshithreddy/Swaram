@@ -93,7 +93,7 @@ export async function runStatus(auth: KaggleAuth, slug: string): Promise<{ state
           ? 'cancelled'
           : raw.includes('RUNNING') || raw === '1'
             ? 'running'
-            : raw.includes('QUEUED') || raw.includes('NEW') || raw === '0' || raw === '6'
+            : raw.includes('QUEUED') || raw.includes('NEW') || raw === '' || raw === '0' || raw === '6'
               ? 'queued'
               : 'unknown';
   return { state, raw, message: res.failureMessage || undefined };
