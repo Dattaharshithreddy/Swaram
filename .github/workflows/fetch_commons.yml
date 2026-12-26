@@ -38,7 +38,7 @@ jobs:
                   try: open(fn, 'wb').write(get(ii.get('thumburl') or ii['url']))
                   except Exception as e: print('ERR dl', fn, e); continue
                   art = re.sub('<[^>]+>', '', em.get('Artist', {}).get('value', ''))[:120]
-                  meta.append({'q': q, 'file': fn, 'title': p['title'], 'license': lic, 'artist': art, 'page': ii.get('descriptionurl'), 'w': ii.get('width'), 'h': ii.get('height')})
+                  meta.append({'q': q, 'file': fn, 'title': p['title'], 'license': lic, 'artist': art, 'page': ii.get('descriptionurl'), 'date': em.get('DateTimeOriginal', {}).get('value', '')[:60], 'up': em.get('DateTime', {}).get('value', ''), 'desc': re.sub('<[^>]+>', '', em.get('ImageDescription', {}).get('value', ''))[:200], 'w': ii.get('width'), 'h': ii.get('height')})
           json.dump(meta, open('meta.json', 'w'), indent=1, ensure_ascii=False)
           print(len(meta), 'images')
           P

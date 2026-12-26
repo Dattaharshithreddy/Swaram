@@ -1,17 +1,14 @@
 {
- "branch": "kalahasti-assets",
- "per": 10,
+ "branch": "kalahasti-assets2",
+ "per": 14,
  "queries": [
-  "Srikalahasti temple",
-  "Srikalahasti gopuram",
-  "Kalahasti temple gopuram",
-  "Srikalahasteeswara",
-  "Kalahasti Rajagopuram collapse",
-  "Kalahasti 1870 OR 1880 OR 1900 photograph temple",
-  "Krishnadevaraya statue",
-  "Cyclone Laila 2010 satellite",
-  "rhesus OR bonnet macaque temple gopuram",
-  "Swarnamukhi river Srikalahasti",
-  "Srikalahasti temple 2016 construction gopuram"
+  "Srikalahasti",
+  "Kalahasti temple",
+  "Kalahasti gopuram",
+  "Krishnadevaraya",
+  "Krishna Deva Raya statue",
+  "Cyclone Laila",
+  "bonnet macaque temple",
+  "monkeys gopuram temple"
  ]
 }
