@@ -1,28 +1,11 @@
 {
- "v": 30,
+ "v": 31,
  "files": [
-  "konark/slow1/s00.wav",
-  "konark/slow1/s01.wav",
-  "konark/slow1/s02.wav",
-  "konark/slow1/s03.wav",
-  "konark/slow1/s04.wav",
-  "konark/slow2/s05.wav",
-  "konark/slow2/s06.wav",
-  "konark/slow2/s07.wav",
-  "konark/slow2/s08.wav",
-  "konark/slow2/s09.wav",
-  "konark/slow3/s10.wav",
-  "konark/slow3/s11.wav",
-  "konark/slow3/s12.wav",
-  "konark/slow3/s13.wav",
-  "konark/slow3/s14.wav",
-  "konark/slow4/s15.wav",
-  "konark/slow4/s16.wav",
-  "konark/slow4/s17.wav",
-  "konark/slow4/s18.wav",
-  "konark/slow5/s19.wav",
-  "konark/slow5/s20.wav",
-  "konark/slow5/s21.wav",
-  "konark/slow5/s22.wav"
+  "konark/q1/s00.wav",
+  "konark/q1/s01.wav",
+  "konark/q1/s02.wav",
+  "konark/q2/s03.wav",
+  "konark/q2/s04.wav",
+  "konark/q2/s05.wav"
  ]
 }
