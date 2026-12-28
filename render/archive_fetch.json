@@ -1,13 +1,11 @@
 {
- "v": 28,
+ "v": 29,
  "files": [
-  "konark/c2/l01.wav",
-  "konark/c2/l02.wav",
-  "konark/c2/l03.wav",
-  "konark/c2/l04.wav",
-  "konark/c2/l05.wav",
-  "konark/c2/l06.wav",
-  "konark/c2/l07.wav",
-  "konark/c2/sent.json"
+  "konark/fix2/l01.wav",
+  "konark/fix2/l02.wav",
+  "konark/fix2/l03.wav",
+  "konark/fix2/l04.wav",
+  "konark/fix2/l05.wav",
+  "konark/fix2/sent.json"
  ]
 }
