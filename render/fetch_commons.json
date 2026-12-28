@@ -1,16 +1,15 @@
 {
- "branch": "konark-assets",
- "per": 12,
+ "branch": "konark-assets2",
+ "per": 10,
  "queries": [
-  "Konark Sun Temple",
-  "Konark Sun Temple jagamohana",
-  "Konark wheel",
-  "Konark horse sculpture temple",
-  "Konark temple 19th century",
-  "Black Pagoda Konark drawing",
-  "Konark 1890 photograph",
-  "Konark temple door sealed",
-  "Konark Sun Temple aerial",
-  "Konark sunrise temple"
+  "Konark Fergusson",
+  "Konarak lithograph",
+  "Konarak 1847",
+  "Konarak temple photograph 1870s",
+  "Konark natya mandapa",
+  "Konark horses",
+  "Konark chakra wheel",
+  "Konark Sun Temple front view",
+  "Konark Sun Temple night"
  ]
 }
