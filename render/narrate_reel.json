@@ -1,13 +1,15 @@
 {
- "reel": "konarkfix",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/konark/fix2",
+ "reel": "konark",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/konark/slow1",
  "env": {
-  "SPEED_MOOD": "1.1",
-  "MAX_PAUSE": "0.4",
+  "SPEED_MOOD": "1.0",
+  "MAX_PAUSE": "1.0",
   "GAP": "0.26",
   "GPU": "0",
   "STEPS": "32",
-  "KSLUG": "konarkcpu"
+  "KSLUG": "kalahasticpu",
+  "ONLY": "0,1,2,3,4",
+  "PARTIAL": "1"
  },
- "v": 106
+ "v": 107
 }
