@@ -1,11 +1,11 @@
 {
- "v": 31,
+ "v": 32,
  "files": [
-  "konark/q1/s00.wav",
-  "konark/q1/s01.wav",
-  "konark/q1/s02.wav",
-  "konark/q2/s03.wav",
-  "konark/q2/s04.wav",
-  "konark/q2/s05.wav"
+  "konark/x1/s00.wav",
+  "konark/x1/s01.wav",
+  "konark/x1/s02.wav",
+  "konark/x2/s03.wav",
+  "konark/x2/s04.wav",
+  "konark/x2/s05.wav"
  ]
 }
