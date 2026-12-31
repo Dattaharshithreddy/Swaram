@@ -1,11 +1,25 @@
 {
- "v": 32,
+ "v": 33,
  "files": [
-  "konark/x1/s00.wav",
-  "konark/x1/s01.wav",
-  "konark/x1/s02.wav",
-  "konark/x2/s03.wav",
-  "konark/x2/s04.wav",
-  "konark/x2/s05.wav"
+  "ranga/a1/s00.wav",
+  "ranga/a1/s01.wav",
+  "ranga/a1/s02.wav",
+  "ranga/a1/s03.wav",
+  "ranga/a1/s04.wav",
+  "ranga/a2/s05.wav",
+  "ranga/a2/s06.wav",
+  "ranga/a2/s07.wav",
+  "ranga/a2/s08.wav",
+  "ranga/a2/s09.wav",
+  "ranga/a4/s14.wav",
+  "ranga/a4/s15.wav",
+  "ranga/a4/s16.wav",
+  "ranga/a4/s17.wav",
+  "ranga/a4/s18.wav",
+  "ranga/a5/s19.wav",
+  "ranga/a5/s20.wav",
+  "ranga/a5/s21.wav",
+  "ranga/a5/s22.wav",
+  "ranga/a5/s23.wav"
  ]
 }
