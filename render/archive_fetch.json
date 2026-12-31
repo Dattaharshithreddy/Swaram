@@ -1,6 +1,25 @@
 {
- "v": 35,
+ "v": 36,
  "files": [
-  "ranga/fix1/s19.wav"
+  "newyear/a1/s00.wav",
+  "newyear/a1/s01.wav",
+  "newyear/a1/s02.wav",
+  "newyear/a1/s03.wav",
+  "newyear/a2/s04.wav",
+  "newyear/a2/s05.wav",
+  "newyear/a2/s06.wav",
+  "newyear/a2/s07.wav",
+  "newyear/a3/s08.wav",
+  "newyear/a3/s09.wav",
+  "newyear/a3/s10.wav",
+  "newyear/a3/s11.wav",
+  "newyear/a4/s12.wav",
+  "newyear/a4/s13.wav",
+  "newyear/a4/s14.wav",
+  "newyear/a4/s15.wav",
+  "newyear/a5/s16.wav",
+  "newyear/a5/s17.wav",
+  "newyear/a5/s18.wav",
+  "newyear/a5/s19.wav"
  ]
 }
