@@ -1,15 +1,15 @@
 {
  "reel": "newyear",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/newyear/a3",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/newyear/a4",
  "env": {
   "SPEED_MOOD": "1.0",
   "MAX_PAUSE": "1.0",
   "GAP": "0.26",
   "GPU": "0",
   "STEPS": "32",
-  "KSLUG": "konarkcpua",
-  "ONLY": "8,9,10,11",
+  "KSLUG": "konarkcpub",
+  "ONLY": "12,13,14,15",
   "PARTIAL": "1"
  },
- "v": 125
+ "v": 126
 }
