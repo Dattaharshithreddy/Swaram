@@ -1,17 +1,19 @@
 {
- "branch": "ranga-assets2",
- "per": 8,
+ "branch": "newyear-assets",
+ "per": 5,
  "queries": [
-  "Tirumala temple",
-  "Tirupati temple gopuram",
-  "Venkateswara Temple Tirumala",
-  "Tirumala hills",
-  "Gingee Fort",
-  "Melkote temple",
-  "Tamil inscription temple wall",
-  "Srirangam",
-  "Ranganathaswamy Temple Srirangam",
-  "Ranganathaswamy Temple inscriptions",
-  "Tiruchirappalli Rockfort Kaveri Srirangam view"
+  "Janus bust Vatican",
+  "Janus coin",
+  "Julius Caesar bust",
+  "Pope Gregory XIII portrait",
+  "Ishtar Gate Berlin",
+  "Fasti Antiates",
+  "New Year fireworks",
+  "Ugadi pachadi",
+  "Ugadi festival",
+  "Roman Forum",
+  "Hogarth election calendar eleven days",
+  "East India Company ship painting",
+  "Akitu Babylon"
  ]
 }

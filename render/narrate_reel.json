@@ -1,15 +1,15 @@
 {
- "reel": "ranga",
- "dest": "hf://buckets/HarshithReddy05/tirumala-reel/ranga/fix1",
+ "reel": "newyear",
+ "dest": "hf://buckets/HarshithReddy05/tirumala-reel/newyear/a1",
  "env": {
   "SPEED_MOOD": "1.0",
   "MAX_PAUSE": "1.0",
   "GAP": "0.26",
   "GPU": "0",
   "STEPS": "32",
-  "KSLUG": "konarkcpub",
-  "ONLY": "19",
+  "KSLUG": "kalahasticpu",
+  "ONLY": "0,1,2,3",
   "PARTIAL": "1"
  },
- "v": 122
+ "v": 123
 }
