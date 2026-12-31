@@ -1,15 +1,18 @@
 {
- "branch": "konark-assets2",
- "per": 10,
+ "branch": "ranga-assets",
+ "per": 9,
  "queries": [
-  "Konark Fergusson",
-  "Konarak lithograph",
-  "Konarak 1847",
-  "Konarak temple photograph 1870s",
-  "Konark natya mandapa",
-  "Konark horses",
-  "Konark chakra wheel",
-  "Konark Sun Temple front view",
-  "Konark Sun Temple night"
+  "Srirangam temple",
+  "Srirangam Rajagopuram",
+  "Srirangam Vellai Gopuram",
+  "Srirangam temple aerial Kaveri",
+  "Srirangam temple 19th century",
+  "Srirangam inscription",
+  "Tirumala Venkateswara Temple",
+  "Tirumala temple Mahadwaram",
+  "Tirumala Ranganayakula Mandapam",
+  "Gingee fort",
+  "Melukote temple",
+  "Srirangam horse court pillars"
  ]
 }
