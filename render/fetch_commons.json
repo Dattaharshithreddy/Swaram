@@ -1,18 +1,17 @@
 {
- "branch": "ranga-assets",
- "per": 9,
+ "branch": "ranga-assets2",
+ "per": 8,
  "queries": [
-  "Srirangam temple",
-  "Srirangam Rajagopuram",
-  "Srirangam Vellai Gopuram",
-  "Srirangam temple aerial Kaveri",
-  "Srirangam temple 19th century",
-  "Srirangam inscription",
-  "Tirumala Venkateswara Temple",
-  "Tirumala temple Mahadwaram",
-  "Tirumala Ranganayakula Mandapam",
-  "Gingee fort",
-  "Melukote temple",
-  "Srirangam horse court pillars"
+  "Tirumala temple",
+  "Tirupati temple gopuram",
+  "Venkateswara Temple Tirumala",
+  "Tirumala hills",
+  "Gingee Fort",
+  "Melkote temple",
+  "Tamil inscription temple wall",
+  "Srirangam",
+  "Ranganathaswamy Temple Srirangam",
+  "Ranganathaswamy Temple inscriptions",
+  "Tiruchirappalli Rockfort Kaveri Srirangam view"
  ]
 }
