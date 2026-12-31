@@ -1,19 +1,10 @@
 {
- "branch": "newyear-assets",
+ "branch": "newyear-assets2",
  "per": 5,
  "queries": [
-  "Janus bust Vatican",
-  "Janus coin",
-  "Julius Caesar bust",
-  "Pope Gregory XIII portrait",
-  "Ishtar Gate Berlin",
-  "Fasti Antiates",
-  "New Year fireworks",
   "Ugadi pachadi",
-  "Ugadi festival",
-  "Roman Forum",
-  "Hogarth election calendar eleven days",
-  "East India Company ship painting",
-  "Akitu Babylon"
+  "Ishtar Gate Pergamon Museum",
+  "Julius Caesar bust",
+  "Ugadi festival"
  ]
 }
